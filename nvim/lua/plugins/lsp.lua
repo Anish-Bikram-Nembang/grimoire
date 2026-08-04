@@ -1,0 +1,144 @@
+return {
+	-- Mason still handles installing the binaries
+	{
+		"williamboman/mason.nvim",
+		opts = { ui = { border = "rounded" } },
+	},
+
+	-- mason-lspconfig still bridges installation, but we skip its handler setup
+	{
+		"williamboman/mason-lspconfig.nvim",
+		dependencies = { "williamboman/mason.nvim" },
+		opts = {
+			ensure_installed = {
+				"clangd",
+				"csharp_ls",
+				"ts_ls",
+				"pyright",
+				"gopls",
+				"rust_analyzer",
+				"lua_ls",
+				"emmet_ls",
+			},
+			automatic_installation = true,
+		},
+	},
+
+	-- nvim-lspconfig is still needed as a plugin (provides configs/defaults)
+	-- but we use vim.lsp.config instead of lspconfig[server].setup()
+	{
+		"neovim/nvim-lspconfig",
+		dependencies = {
+			"williamboman/mason-lspconfig.nvim",
+			"hrsh7th/cmp-nvim-lsp",
+		},
+		config = function()
+			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+			-- Keymaps on LSP attach (unchanged)
+			vim.api.nvim_create_autocmd("LspAttach", {
+				callback = function(event)
+					local map = vim.keymap.set
+					local buf = { buffer = event.buf }
+					local e = vim.tbl_extend
+
+					map("n", "gd", vim.lsp.buf.definition, e("force", buf, { desc = "Go to definition" }))
+					map("n", "gD", vim.lsp.buf.declaration, e("force", buf, { desc = "Go to declaration" }))
+					map("n", "gr", vim.lsp.buf.references, e("force", buf, { desc = "References" }))
+					map("n", "gi", vim.lsp.buf.implementation, e("force", buf, { desc = "Implementation" }))
+					map("n", "K", function()
+						local found = false
+
+						for _, win in ipairs(vim.api.nvim_list_wins()) do
+							local config = vim.api.nvim_win_get_config(win)
+							if config.relative ~= "" then
+								vim.api.nvim_win_close(win, false)
+								found = true
+							end
+						end
+
+						if not found then
+							vim.lsp.buf.hover()
+						end
+					end, { desc = "Toggle hover docs" })
+					map("n", "<leader>rn", vim.lsp.buf.rename, e("force", buf, { desc = "Rename symbol" }))
+					map("n", "<leader>ca", vim.lsp.buf.code_action, e("force", buf, { desc = "Code action" }))
+					map("n", "<leader>e", vim.diagnostic.open_float, e("force", buf, { desc = "Show diagnostic" }))
+					map("n", "[d", vim.diagnostic.goto_prev, e("force", buf, { desc = "Prev diagnostic" }))
+					map("n", "]d", vim.diagnostic.goto_next, e("force", buf, { desc = "Next diagnostic" }))
+				end,
+			})
+
+			-- ── New API: vim.lsp.config ─────────────────────────────────────
+			-- This replaces lspconfig[server].setup(). Each call registers
+			-- the config globally; vim.lsp.enable() activates it.
+
+			vim.lsp.config("clangd", {
+				capabilities = capabilities,
+			})
+
+			vim.lsp.config("csharp_ls", {
+				capabilities = capabilities,
+			})
+
+			vim.lsp.config("ts_ls", {
+				capabilities = capabilities,
+			})
+
+			vim.lsp.config("pyright", {
+				capabilities = capabilities,
+			})
+
+			vim.lsp.config("gopls", {
+				capabilities = capabilities,
+			})
+
+			vim.lsp.config("rust_analyzer", {
+				capabilities = capabilities,
+			})
+
+			vim.lsp.config("lua_ls", {
+				capabilities = capabilities,
+				settings = {
+					Lua = {
+						diagnostics = { globals = { "vim" } },
+						workspace = {
+							-- tell lua_ls to only look at nvim runtime files, not your whole home dir
+							library = vim.api.nvim_get_runtime_file("", true),
+							checkThirdParty = false, -- stops the "do you want to configure?" prompt
+						},
+						telemetry = { enable = false },
+					},
+				},
+			})
+
+			vim.lsp.config("emmet_ls", {
+				capabilities = capabilities,
+				filetypes = { "html", "css", "tsx", "jsx", "typescriptreact", "javascriptreact" },
+			})
+
+			-- Enable all configured servers
+			vim.lsp.enable({
+				"clangd",
+				"csharp_ls",
+				"ts_ls",
+				"pyright",
+				"gopls",
+				"rust_analyzer",
+				"lua_ls",
+				"emmet_ls",
+			})
+		end,
+	},
+
+	-- Trouble unchanged
+	{
+		"folke/trouble.nvim",
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+		keys = {
+			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Trouble: project diagnostics" },
+			{ "<leader>xb", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Trouble: buffer diagnostics" },
+		},
+		opts = {},
+	},
+}
