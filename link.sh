@@ -1,4 +1,7 @@
 #!/bin/bash
-ln -s ~/dev-setup/nvim ~/.config/nvim
-ln -s ~/dev-setup/kitty ~/.config/kitty
-ln -s ~/dev-setup/hypr ~/.config/hypr
+rm ~/.config/nvim
+rm ~/.config/hypr
+rm ~/.config/kitty
+ln -s ~/grimoire/nvim ~/.config/nvim
+ln -s ~/grimoire/kitty ~/.config/kitty
+ln -s ~/grimoire/hypr ~/.config/hypr

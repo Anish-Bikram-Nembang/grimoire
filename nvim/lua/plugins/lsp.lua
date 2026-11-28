@@ -11,11 +11,8 @@ return {
 		dependencies = { "williamboman/mason.nvim" },
 		opts = {
 			ensure_installed = {
-				"clangd",
-				"csharp_ls",
 				"ts_ls",
 				"pyright",
-				"gopls",
 				"rust_analyzer",
 				"lua_ls",
 				"emmet_ls",
@@ -30,10 +27,9 @@ return {
 		"neovim/nvim-lspconfig",
 		dependencies = {
 			"williamboman/mason-lspconfig.nvim",
-			"hrsh7th/cmp-nvim-lsp",
 		},
 		config = function()
-			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 			-- Keymaps on LSP attach (unchanged)
 			vim.api.nvim_create_autocmd("LspAttach", {
@@ -136,7 +132,7 @@ return {
 		"folke/trouble.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		keys = {
-			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Trouble: project diagnostics" },
+			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>",              desc = "Trouble: project diagnostics" },
 			{ "<leader>xb", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Trouble: buffer diagnostics" },
 		},
 		opts = {},
