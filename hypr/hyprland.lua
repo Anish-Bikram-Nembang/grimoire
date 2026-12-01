@@ -26,6 +26,7 @@ hl.monitor({
   mode     = "preferred",
   position = "auto",
   scale    = "auto",
+  bitdepth = 10,
 })
 
 
@@ -36,7 +37,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local menu        = "rofi -show drun"
 
 
 -------------------
@@ -53,6 +54,17 @@ local menu        = "hyprlauncher"
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
+-- Startup (the old exec-once)
+hl.on("hyprland.start", function()
+  hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
+  hl.exec_cmd("awww-daemon")
+  hl.exec_cmd("sleep 1 && awww img ~/Pictures/wall.jpg --transition-type grow")
+  hl.exec_cmd("hypridle")
+  hl.exec_cmd("wl-paste --type text --watch cliphist store")
+  hl.exec_cmd("wl-paste --type image --watch cliphist store")
+  -- hl.exec_cmd("qs")  -- Quickshell, once you have a config
+end)
+
 
 
 -------------------------------
@@ -66,8 +78,19 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("NVD_BACKEND", "direct")
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
 
+-- Lock --
+hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"))
 
+-- Screenshots
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grimblast copysave area"))
+hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(
+  [[grim -g "$(slurp)" - | satty --filename -]]
+))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("grimblast copy area"))
+hl.bind("SUPER + SHIFT + F", hl.dsp.exec_cmd("grimblast copysave screen"))
+hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("grimblast copysave active"))
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
@@ -111,7 +134,7 @@ hl.config({
 
     blur             = {
       enabled  = true,
-      size     = 3,
+      size     = 4,
       passes   = 1,
       vibrancy = 0.1696,
     },
@@ -285,8 +308,8 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + X", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
