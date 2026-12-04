@@ -6,7 +6,7 @@ export KEYTIMEOUT=1
 autoload -U colors && colors
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
-
+alias bi='cat /sys/class/power_supply/BAT0/capacity'
 # completion, with colored menus
 autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
