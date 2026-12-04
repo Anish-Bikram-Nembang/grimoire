@@ -1,0 +1,63 @@
+#!/bin/bash
+# Toggle both halves between QWERTY (base) and Graphite.
+# Kanata sends {"LayerChange":...} as soon as a client connects, then the
+# reply to the request. Read past that greeting.
+
+left_port=5829
+right_port=5830
+
+kanata_query() {
+  local port=$1
+  local line name=""
+  exec 3<>"/dev/tcp/127.0.0.1/${port}" || return 1
+  printf '%s\n' '{"RequestCurrentLayerName":{}}' >&3
+  local _
+  for _ in 1 2 3 4; do
+    IFS= read -r -t 1 line <&3 || break
+    if [[ "$line" == *CurrentLayerName* ]]; then
+      name=$line
+      break
+    fi
+  done
+  exec 3>&-
+  [[ -n "$name" ]] || return 1
+  printf '%s' "$name"
+}
+
+kanata_switch() {
+  local port=$1
+  local layer=$2
+  local line
+  exec 3<>"/dev/tcp/127.0.0.1/${port}" || return 1
+  printf '%s\n' "{\"ChangeLayer\":{\"new\":\"${layer}\"}}" >&3
+  IFS= read -r -t 1 line <&3 || true
+  exec 3>&-
+}
+
+notify() {
+  timeout 1 notify-send -a kanata "Layout" "$1" >/dev/null 2>&1 || true
+}
+
+current=$(kanata_query "$left_port") || {
+  notify "Kanata is not answering"
+  exit 1
+}
+
+if [[ "$current" == *'"graphite"'* ]]; then
+  next=base
+  label="QWERTY"
+else
+  next=graphite
+  label="Graphite"
+fi
+
+ok=1
+kanata_switch "$left_port" "$next" || ok=0
+kanata_switch "$right_port" "$next" || ok=0
+
+if [[ "$ok" -ne 1 ]]; then
+  notify "Could not switch both halves"
+  exit 1
+fi
+
+notify "$label"

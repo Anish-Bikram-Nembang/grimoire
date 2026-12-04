@@ -1,0 +1,44 @@
+;; Right half (SEMICO). Physical keys are a left-hand pad; base types the
+;; right side of QWERTY. graphite types the right side of Graphite.
+;; Letters only: the Y key still types y, because Graphite puts ' there.
+;;
+;;           base                 graphite
+;;   tab q w e r t     y u i o p bspc     y f o u j bspc
+;;   caps a s d f g    h j k l ; '        y h a e i '
+;;   shft z x c v b    n m , . / b        k p , . / b
+;;   ctrl              rctl               space
+
+(defcfg
+  process-unmapped-keys yes
+  linux-continue-if-no-devs-found yes
+  linux-dev (
+    /dev/input/by-id/usb-SEMICO_USB_Keyboard-event-kbd
+  )
+)
+
+(defsrc
+  esc  f1 f2 f3 f4 f5
+  grv  1  2  3  4  5  6
+  tab  q  w  e  r  t
+  caps a  s  d  f  g
+  lsft z  x  c  v  b
+  lctl lalt spc
+)
+
+(deflayer base
+  esc  f6 f7 f8 f9 f10
+  7    8  9  0  -  =  \
+  y    u  i  o  p  bspc
+  h    j  k  l  scln apos
+  n    m  ,  .  /  b
+  rctl ralt ret
+)
+
+(deflayer graphite
+  esc  f6 f7 f8 f9 f10
+  7    8  9  0  -  =  \
+  y    f  o  u  j  bspc
+  y    h  a  e  i    apos
+  k    p  ,  .  /  b
+  spc  ralt ret
+)

@@ -80,8 +80,11 @@ hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("NVD_BACKEND", "direct")
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 
+hl.env("EDITOR", "nvim")
+
 -- Lock --
 hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("/home/nembang/grimoire/kanata/toggle-layout"))
 
 -- Screenshots
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grimblast copysave area"))
@@ -290,6 +293,7 @@ hl.bind(mainMod .. " + M",
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("rofi -show window"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 

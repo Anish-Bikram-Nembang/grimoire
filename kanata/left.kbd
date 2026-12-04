@@ -1,0 +1,32 @@
+;; Left half (dakai). QWERTY on base, Graphite letters on graphite.
+;; Numbers, punctuation, and modifiers are not in defsrc, so they pass through.
+;;
+;;   q w e r t     b l d w z
+;;   a s d f g     n r t s g
+;;   z x c v b     q x m c v
+
+(defcfg
+  process-unmapped-keys yes
+  linux-continue-if-no-devs-found yes
+  linux-dev (
+    /dev/input/by-id/usb-dakai_PS_2+USB_Keyboard-event-kbd
+  )
+)
+
+(defsrc
+  q w e r t
+  a s d f g
+  z x c v b
+)
+
+(deflayer base
+  q w e r t
+  a s d f g
+  z x c v b
+)
+
+(deflayer graphite
+  b l d w z
+  n r t s g
+  q x m c v
+)
