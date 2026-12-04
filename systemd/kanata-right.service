@@ -1,0 +1,14 @@
+[Unit]
+Description=Kanata right half (SEMICO)
+Documentation=https://github.com/jtroo/kanata
+StartLimitIntervalSec=30
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/kanata --cfg %E/kanata/right.kbd --no-wait --nodelay --port 127.0.0.1:5830
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
