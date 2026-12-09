@@ -58,11 +58,11 @@ local menu        = "rofi -show drun"
 hl.on("hyprland.start", function()
   hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
   hl.exec_cmd("awww-daemon")
+  hl.exec_cmd("dunst")
   hl.exec_cmd("sleep 1 && awww img ~/Pictures/wall.jpg --transition-type grow")
   hl.exec_cmd("hypridle")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
-  -- hl.exec_cmd("qs")  -- Quickshell, once you have a config
 end)
 
 
@@ -85,6 +85,7 @@ hl.env("EDITOR", "nvim")
 -- Lock --
 hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("/home/nembang/grimoire/kanata/toggle-layout"))
+hl.bind("SUPER + SHIFT + G", hl.dsp.exec_cmd("/home/nembang/grimoire/kanata/toggle-layout"))
 
 -- Screenshots
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grimblast copysave area"))

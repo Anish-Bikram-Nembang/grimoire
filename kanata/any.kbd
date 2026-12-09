@@ -1,0 +1,25 @@
+;; Remap the standard letter positions on every keyboard.
+;; Unlisted keys, including numbers, punctuation, and modifiers, pass through.
+
+(defcfg
+  process-unmapped-keys yes
+  linux-continue-if-no-devs-found yes
+)
+
+(defsrc
+  q w e r t y u i o p
+  a s d f g h j k l scln
+  z x c v b n m , . /
+)
+
+(deflayer base
+  q w e r t y u i o p
+  a s d f g h j k l scln
+  z x c v b n m , . /
+)
+
+(deflayer graphite
+  b l d w z y f o u j
+  n r t s g y h a e i
+  q x m c v k p , . /
+)

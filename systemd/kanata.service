@@ -1,0 +1,14 @@
+[Unit]
+Description=Kanata (all keyboards)
+Documentation=https://github.com/jtroo/kanata
+StartLimitIntervalSec=30
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/kanata --cfg %E/kanata/any.kbd --no-wait --nodelay --port 127.0.0.1:5828
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

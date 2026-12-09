@@ -13,5 +13,4 @@ ln -s ~/grimoire/kanata ~/.config/kanata
 rm -f ~/.config/systemd/user/kanata.service
 rm -f ~/.config/systemd/user/kanata-left.service
 rm -f ~/.config/systemd/user/kanata-right.service
-ln -s ~/grimoire/systemd/kanata-left.service ~/.config/systemd/user/kanata-left.service
-ln -s ~/grimoire/systemd/kanata-right.service ~/.config/systemd/user/kanata-right.service
+ln -s ~/grimoire/systemd/kanata.service ~/.config/systemd/user/kanata.service

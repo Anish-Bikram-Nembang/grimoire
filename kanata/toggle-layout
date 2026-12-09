@@ -1,13 +1,11 @@
 #!/bin/bash
-# Toggle both halves between QWERTY (base) and Graphite.
+# Toggle all keyboards between QWERTY (base) and Graphite.
 # Kanata sends {"LayerChange":...} as soon as a client connects, then the
 # reply to the request. Read past that greeting.
 
-left_port=5829
-right_port=5830
+port=5828
 
 kanata_query() {
-  local port=$1
   local line name=""
   exec 3<>"/dev/tcp/127.0.0.1/${port}" || return 1
   printf '%s\n' '{"RequestCurrentLayerName":{}}' >&3
@@ -25,8 +23,7 @@ kanata_query() {
 }
 
 kanata_switch() {
-  local port=$1
-  local layer=$2
+  local layer=$1
   local line
   exec 3<>"/dev/tcp/127.0.0.1/${port}" || return 1
   printf '%s\n' "{\"ChangeLayer\":{\"new\":\"${layer}\"}}" >&3
@@ -38,7 +35,7 @@ notify() {
   timeout 1 notify-send -a kanata "Layout" "$1" >/dev/null 2>&1 || true
 }
 
-current=$(kanata_query "$left_port") || {
+current=$(kanata_query) || {
   notify "Kanata is not answering"
   exit 1
 }
@@ -51,12 +48,8 @@ else
   label="Graphite"
 fi
 
-ok=1
-kanata_switch "$left_port" "$next" || ok=0
-kanata_switch "$right_port" "$next" || ok=0
-
-if [[ "$ok" -ne 1 ]]; then
-  notify "Could not switch both halves"
+if ! kanata_switch "$next"; then
+  notify "Could not switch layout"
   exit 1
 fi
 
