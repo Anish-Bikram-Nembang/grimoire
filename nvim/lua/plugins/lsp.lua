@@ -16,6 +16,7 @@ return {
         "rust_analyzer",
         "lua_ls",
         "emmet_ls",
+        "clangd",
       },
       automatic_installation = true,
     },

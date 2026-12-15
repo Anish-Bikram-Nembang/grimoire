@@ -1,5 +1,7 @@
 ;; Remap the standard letter positions on every keyboard.
 ;; Unlisted keys, including numbers, punctuation, and modifiers, pass through.
+;; On graphite, holding space opens the symbols layer.
+;; Caps lock is escape on tap and ctrl on hold, on every layer.
 
 (defcfg
   process-unmapped-keys yes
@@ -10,16 +12,67 @@
   q w e r t y u i o p
   a s d f g h j k l scln
   z x c v b n m , . /
+  spc caps
+)
+
+(defvar
+  tap-repress 150
+  hold-time 200
+)
+
+(defalias
+  ;; tap-hold-release only picks hold once another key is pressed and
+  ;; released while space is down, so typing "a b" quickly stays a tap.
+  spcsym (tap-hold-release $tap-repress $hold-time spc (layer-while-held symbols))
+  escctl (tap-hold-release $tap-repress $hold-time esc lctl)
+
+  ;; Opening bracket, or the closer when shift is held.
+  pr (fork S-9 S-0 (lsft rsft))
+  br (fork lbrc (unshift rbrc) (lsft rsft))
+  cb (fork S-lbrc S-rbrc (lsft rsft))
+
+  ;; Shifted symbols.
+  ~ S-grv
+  ! S-1
+  @ S-2
+  # S-3
+  $ S-4
+  % S-5
+  ^ S-6
+  & S-7
+  * S-8
+  _ S--
+  + S-=
+  | S-\
+  : S-scln
+  dq S-apos
+  < S-,
+  > S-.
+  ? S-/
 )
 
 (deflayer base
   q w e r t y u i o p
   a s d f g h j k l scln
   z x c v b n m , . /
+  spc @escctl
 )
 
 (deflayer graphite
   b l d w z y f o u j
   n r t s g y h a e i
   q x m c v k p , . /
+  @spcsym @escctl
+)
+
+;; Space is held with the left thumb, so the busiest symbols sit on the right.
+;;   \  %  $  @  |     ~  &  #  ^  `
+;;   !  >  -  =  +     *  (  {  [  :
+;;   .  .  <  .  /     ;  _  '  "  ?
+;; Shift turns ( { [ into ) } ].
+(deflayer symbols
+  \    @%  @$  @@  @|     @~   @&  @#  @^   grv
+  @!   @>  -   =   @+     @*   @pr @cb @br  @:
+  XX   XX  @<  XX  /      scln @_  apos @dq @?
+  XX   @escctl
 )
