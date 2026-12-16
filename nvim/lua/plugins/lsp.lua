@@ -17,6 +17,7 @@ return {
         "lua_ls",
         "emmet_ls",
         "clangd",
+        "marksman"
       },
       automatic_installation = true,
     },
