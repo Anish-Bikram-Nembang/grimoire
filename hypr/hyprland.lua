@@ -96,6 +96,8 @@ hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("grimblast copy area"))
 hl.bind("SUPER + SHIFT + F", hl.dsp.exec_cmd("grimblast copysave screen"))
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("grimblast copysave active"))
+
+hl.bind("SUPER + N", hl.dsp.exec_cmd("notes"))
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
