@@ -12,6 +12,7 @@ return {
     opts = {
       ensure_installed = {
         "ts_ls",
+        "ruff",
         "pyright",
         "rust_analyzer",
         "lua_ls",
