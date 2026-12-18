@@ -30,6 +30,8 @@
   pr (fork S-9 S-0 (lsft rsft))
   br (fork lbrc (unshift rbrc) (lsft rsft))
   cb (fork S-lbrc S-rbrc (lsft rsft))
+  ;; Apostrophe, or double quote when shift is held.
+  qt (fork apos (multi (release-key lsft) (release-key rsft) S-apos) (lsft rsft))
 
   ;; Shifted symbols.
   ~ S-grv
@@ -66,13 +68,13 @@
 )
 
 ;; Space is held with the left thumb, so the busiest symbols sit on the right.
-;;   \  %  $  @  |     ~  &  #  ^  `
-;;   !  >  -  =  +     *  (  {  [  :
-;;   .  .  <  .  /     ;  _  '  "  ?
+;;   \  ?  $  @  |     !  &  ;  #  `
+;;   <  >  =  '  .     _  (  {  [  :
+;;   .  +  %  "  /     -  ^  *  ,  ~
 ;; Shift turns ( { [ into ) } ].
 (deflayer symbols
-  \    @%  @$  @@  @|     @~   @&  @#  @^   grv
-  @!   @>  -   =   @+     @*   @pr @cb @br  @:
-  XX   XX  @<  XX  /      scln @_  apos @dq @?
+  \    @?  @$  @@  @|     @!   @&  scln @#   grv
+  @<   @>  =   apos .     @_   @pr @cb @br  @:
+  .    @+  @%  @dq /      -    @^  @*  ,    @~
   XX   @escctl
 )
