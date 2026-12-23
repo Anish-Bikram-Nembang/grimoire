@@ -3,7 +3,7 @@ local autocmd = vim.api.nvim_create_autocmd
 -- Highlight yanked text briefly (visual feedback)
 autocmd("TextYankPost", {
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op()
     end,
 })
 

@@ -1,14 +1,14 @@
 return {
   -- Mason still handles installing the binaries
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     opts = { ui = { border = "rounded" } },
   },
 
   -- mason-lspconfig still bridges installation, but we skip its handler setup
   {
-    "williamboman/mason-lspconfig.nvim",
-    dependencies = { "williamboman/mason.nvim" },
+    "mason-org/mason-lspconfig.nvim",
+    dependencies = { "mason-org/mason.nvim" },
     opts = {
       ensure_installed = {
         "ts_ls",
@@ -20,7 +20,6 @@ return {
         "clangd",
         "marksman"
       },
-      automatic_installation = true,
     },
   },
 
@@ -29,7 +28,7 @@ return {
   {
     "neovim/nvim-lspconfig",
     dependencies = {
-      "williamboman/mason-lspconfig.nvim",
+      "mason-org/mason-lspconfig.nvim",
     },
     config = function()
       local capabilities = require("blink.cmp").get_lsp_capabilities()
@@ -38,12 +37,12 @@ return {
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(event)
           local map = vim.keymap.set
-          local buf = { buffer = event.buf }
+          local buf = { buf = event.buf }
           local e = vim.tbl_extend
 
           map("n", "gd", vim.lsp.buf.definition, e("force", buf, { desc = "Go to definition" }))
           map("n", "gD", vim.lsp.buf.declaration, e("force", buf, { desc = "Go to declaration" }))
-          map("n", "gr", vim.lsp.buf.references, e("force", buf, { desc = "References" }))
+          map("n", "gr", vim.lsp.buf.references, e("force", buf, { desc = "References", nowait = true }))
           map("n", "gi", vim.lsp.buf.implementation, e("force", buf, { desc = "Implementation" }))
           map("n", "K", function()
             local found = false
@@ -63,8 +62,12 @@ return {
           map("n", "<leader>rn", vim.lsp.buf.rename, e("force", buf, { desc = "Rename symbol" }))
           map("n", "<leader>ca", vim.lsp.buf.code_action, e("force", buf, { desc = "Code action" }))
           map("n", "<leader>e", vim.diagnostic.open_float, e("force", buf, { desc = "Show diagnostic" }))
-          map("n", "[d", vim.diagnostic.goto_prev, e("force", buf, { desc = "Prev diagnostic" }))
-          map("n", "]d", vim.diagnostic.goto_next, e("force", buf, { desc = "Next diagnostic" }))
+          map("n", "[d", function()
+            vim.diagnostic.jump({ count = -1 })
+          end, e("force", buf, { desc = "Prev diagnostic" }))
+          map("n", "]d", function()
+            vim.diagnostic.jump({ count = 1 })
+          end, e("force", buf, { desc = "Next diagnostic" }))
         end,
       })
 

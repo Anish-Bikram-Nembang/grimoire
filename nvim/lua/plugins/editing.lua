@@ -21,7 +21,7 @@ return {
 
   -- Surround text objects: cs"' changes "hello" to 'hello', ysiw) wraps word in ()
   {
-    "echasnovski/mini.surround",
+    "nvim-mini/mini.surround",
     version = "*",
     opts = {
       mappings = {
@@ -55,7 +55,7 @@ return {
     opts = {
       format_on_save = {
         timeout_ms = 500,
-        lsp_fallback = true, -- fall back to LSP formatter if no conform formatter
+        lsp_format = "fallback", -- fall back to LSP formatter if no conform formatter
       },
       formatters_by_ft = {
         javascript = { "prettier" },

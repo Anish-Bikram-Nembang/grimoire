@@ -1,6 +1,5 @@
-# vi mode first, so later bindings aren't overridden
-bindkey -v
-export KEYTIMEOUT=1
+# Emacs keybindings
+bindkey -e
 
 # colors
 autoload -U colors && colors

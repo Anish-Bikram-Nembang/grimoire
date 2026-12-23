@@ -55,7 +55,7 @@ return {
 
 					local function map(mode, lhs, rhs, desc)
 						vim.keymap.set(mode, lhs, rhs, {
-							buffer = bufnr,
+							buf = bufnr,
 							desc = desc,
 						})
 					end

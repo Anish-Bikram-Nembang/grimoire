@@ -1,22 +1,19 @@
 return {
-	{ 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
 	{
 		"nvim-telescope/telescope.nvim",
-		branch = "0.1.x",
-
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
 		},
 		keys = {
-			{ "<leader>ff", "<cmd>Telescope find_files<cr>",           desc = "Find files" },
-			{ "<leader>fg", "<cmd>Telescope live_grep<cr>",            desc = "Live grep" },
-			{ "<leader>fb", "<cmd>Telescope buffers<cr>",              desc = "Find buffers" },
-			{ "<leader>fh", "<cmd>Telescope help_tags<cr>",            desc = "Help tags" },
-			{ "<leader>fd", "<cmd>Telescope diagnostics<cr>",          desc = "Diagnostics" },
-			{ "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Document symbols" },
-			{ "<leader>fr", "<cmd>Telescope lsp_references<cr>",       desc = "LSP references" },
-			{ "<leader>fo", "<cmd>Telescope oldfiles<cr>",             desc = "Recent files" },
+			{ "<leader>ff", function() require("telescope.builtin").find_files() end,           desc = "Find files" },
+			{ "<leader>fg", function() require("telescope.builtin").live_grep() end,            desc = "Live grep" },
+			{ "<leader>fb", function() require("telescope.builtin").buffers() end,              desc = "Find buffers" },
+			{ "<leader>fh", function() require("telescope.builtin").help_tags() end,            desc = "Help tags" },
+			{ "<leader>fd", function() require("telescope.builtin").diagnostics() end,          desc = "Diagnostics" },
+			{ "<leader>fs", function() require("telescope.builtin").lsp_document_symbols() end, desc = "Document symbols" },
+			{ "<leader>fr", function() require("telescope.builtin").lsp_references() end,       desc = "LSP references" },
+			{ "<leader>fo", function() require("telescope.builtin").oldfiles() end,             desc = "Recent files" },
 		},
 		config = function()
 			local telescope = require("telescope")
@@ -27,9 +24,6 @@ return {
 					layout_strategy = "horizontal",
 					sorting_strategy = "ascending",
 					layout_config = { prompt_position = "top" },
-					preview = {
-						treesitter = false,
-					},
 				},
 				pickers = {
 					find_files = { hidden = true },
