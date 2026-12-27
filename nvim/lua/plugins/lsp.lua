@@ -129,6 +129,7 @@ return {
       -- Enable all configured servers
       vim.lsp.enable({
         "clangd",
+        "gdscript",
         "csharp_ls",
         "ts_ls",
         "pyright",
