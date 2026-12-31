@@ -53,6 +53,12 @@ return {
       "mason-org/mason-lspconfig.nvim",
     },
     config = function()
+      -- Show the full message under the current line; other lines keep the sign
+      vim.diagnostic.config({
+        virtual_lines = { current_line = true },
+        severity_sort = true,
+      })
+
       local capabilities = require("blink.cmp").get_lsp_capabilities()
 
       -- Keymaps on LSP attach (unchanged)
