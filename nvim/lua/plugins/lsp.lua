@@ -117,8 +117,16 @@ return {
           basedpyright = {
             analysis = { diagnosticMode = "openFilesOnly" },
           },
-          python = { pythonPath = vim.fn.getcwd() .. "/.venv/bin/python" },
         },
+        -- Use the project's own .venv, wherever nvim was started from
+        on_init = function(client)
+          local python = (client.root_dir or vim.fn.getcwd()) .. "/.venv/bin/python"
+          if vim.fn.executable(python) == 1 then
+            client.settings = vim.tbl_deep_extend("force", client.settings or {}, {
+              python = { pythonPath = python },
+            })
+          end
+        end,
       })
       vim.lsp.config("rust_analyzer", {
         capabilities = capabilities,
