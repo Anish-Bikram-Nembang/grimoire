@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Editor leftovers
+*.swp
+*.swo
+*~
+
+# QMK builds, and the SVG that render_layout.py makes on the way to the PNG
+*.hex
+*.uf2
+qmk/graphite-layout.svg
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Secrets, in case one ever lands here
+.env
+*.kdbx
