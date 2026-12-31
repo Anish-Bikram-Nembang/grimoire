@@ -35,6 +35,7 @@ return {
         "emmet_ls",
         "clangd",
         "marksman",
+        "intelephense",
       },
       -- pyright stays off even if the Mason package is still on disk.
       -- stylua runs through conform, so it isn't needed as a server too.
@@ -156,6 +157,7 @@ return {
         "lua_ls",
         "emmet_ls",
         "marksman",
+        "intelephense",
       })
     end,
   },

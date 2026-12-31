@@ -78,6 +78,11 @@ return {
         if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
           return
         end
+        -- No PHP formatter is configured, and the LSP fallback would restyle
+        -- whole legacy files on save.
+        if vim.bo[bufnr].filetype == "php" then
+          return
+        end
         return {
           timeout_ms = 1000,
           lsp_format = "fallback", -- fall back to LSP formatter if no conform formatter
