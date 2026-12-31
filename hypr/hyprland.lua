@@ -100,6 +100,12 @@ hl.bind("SUPER + SHIFT + F", hl.dsp.exec_cmd("grimblast copysave screen"))
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("grimblast copysave active"))
 
 hl.bind("SUPER + N", hl.dsp.exec_cmd("notes"))
+
+-- Power profile. The Dactyl sends these from its ADJUST layer.
+hl.bind("SUPER + ALT + F1", hl.dsp.exec_cmd("/home/nembang/grimoire/spells/power-profile.sh power-saver"))
+hl.bind("SUPER + ALT + F2", hl.dsp.exec_cmd("/home/nembang/grimoire/spells/power-profile.sh balanced"))
+hl.bind("SUPER + ALT + F3", hl.dsp.exec_cmd("/home/nembang/grimoire/spells/power-profile.sh performance"))
+
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
