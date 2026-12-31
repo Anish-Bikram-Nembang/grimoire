@@ -31,7 +31,7 @@ SUB = "#a9b1d6"
 
 LAYER_META = {
     "_BASE": ("BASE", "Graphite", "#7aa2f7"),
-    "_QWERTY": ("QWERTY", "toggle QW", "#9ece6a"),
+    "_QWERTY": ("QWERTY", "toggle QW on ADJUST", "#9ece6a"),
     "_SYM": ("SYM", "tap or hold left ↖ thumb", "#bb9af7"),
     "_NAV": ("NAV", "tap or hold right high thumb", "#7dcfff"),
     "_ADJUST": ("ADJUST", "hold SYM and NAV", "#e0af68"),
@@ -106,6 +106,9 @@ LABELS = {
     "KC_MNXT": "Next",
     "KC_BRID": "Bri-",
     "KC_BRIU": "Bri+",
+    "PWR_LO": "Eco",
+    "PWR_MD": "Bal",
+    "PWR_HI": "Perf",
     "XXXXXXX": "",
     "KC_NO": "",
 }
@@ -383,10 +386,11 @@ def legend_panel(parts: list[str], x: float, y: float, w: float, h: float) -> No
     )
     lines = [
         ("SYM", "Tap the left ↖ thumb for one symbol, or hold it for a run."),
-        ("Shift", "Tap the right Ctrl-cap thumb for one shifted key, or hold it."),
+        ("Shift", "Tap the right Ctrl-cap thumb for one shifted key, or hold it. Double-tap for Caps Word."),
         ("NAV", "Tap the right high thumb; Space, Enter, Esc, Tab, or a shortcut ends it. Or hold."),
-        ("ADJUST", "Hold SYM and NAV together. F-keys, media, brightness, boot."),
-        ("QWERTY", "Tap QW on the left bottom outer key. Tap again for Graphite."),
+        ("ADJUST", "Hold SYM and NAV together. F-keys, media, brightness, power, QWERTY, boot."),
+        ("QWERTY", "Hold SYM and NAV, tap QW. Same again for Graphite."),
+        ("Power", "Hold SYM and NAV, then Eco, Bal or Perf."),
         ("Boot", "Plug USB into that half, open ADJUST, press that half’s outer top key."),
         ("SYM Shift", "(  {  [  become  )  }  ]"),
         ("Dim keys", "Transparent: they keep the BASE action."),
