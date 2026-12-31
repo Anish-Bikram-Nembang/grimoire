@@ -2,3 +2,6 @@
 success_symbol = "[❯](green)"
 error_symbol = "[❯](red)"
 vimcmd_symbol = "[❮](yellow)"
+
+[aws]
+disabled = true
