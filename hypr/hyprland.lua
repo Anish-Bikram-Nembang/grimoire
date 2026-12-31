@@ -64,6 +64,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
+  hl.exec_cmd(os.getenv("HOME") .. "/grimoire/hypr/camera-rotate ensure")
 end)
 
 
@@ -348,6 +349,70 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+-- Rotate the monitor under the cursor. This Lua config cannot use `hyprctl keyword`;
+-- `hl.monitor()` is the live equivalent of `hyprctl eval`.
+local rotate_labels = {
+  [0] = "normal",
+  [1] = "90°",
+  [2] = "180°",
+  [3] = "270°",
+  [4] = "flipped",
+  [5] = "flipped 90°",
+  [6] = "flipped 180°",
+  [7] = "flipped 270°",
+}
+
+local function focused_rotate_monitor()
+  return hl.get_monitor_at_cursor() or hl.get_active_monitor()
+end
+
+local function set_monitor_transform(transform)
+  local mon = focused_rotate_monitor()
+  if not mon then
+    return
+  end
+
+  hl.monitor({
+    output    = mon.name,
+    transform = transform,
+  })
+
+  -- Keep the laptop camera feed aligned with the internal panel.
+  if mon.name == "eDP-1" then
+    hl.exec_cmd(os.getenv("HOME") .. "/grimoire/hypr/camera-rotate set " .. transform)
+  end
+
+  hl.notification.create({
+    text    = mon.name .. " → " .. (rotate_labels[transform] or tostring(transform)),
+    timeout = 1500,
+  })
+end
+
+local function rotate_monitor(delta)
+  local mon = focused_rotate_monitor()
+  if not mon then
+    return
+  end
+
+  local current = mon.transform or 0
+  local flipped = current >= 4
+  local next_transform = ((current % 4) + delta) % 4
+  if flipped then
+    next_transform = next_transform + 4
+  end
+
+  set_monitor_transform(next_transform)
+end
+
+hl.bind(mainMod .. " + CTRL + right", function() rotate_monitor(1) end,
+  { description = "Rotate monitor clockwise" })
+hl.bind(mainMod .. " + CTRL + left", function() rotate_monitor(-1) end,
+  { description = "Rotate monitor counter-clockwise" })
+hl.bind(mainMod .. " + CTRL + up", function() rotate_monitor(2) end,
+  { description = "Rotate monitor 180°" })
+hl.bind(mainMod .. " + CTRL + down", function() set_monitor_transform(0) end,
+  { description = "Reset monitor rotation" })
 
 
 --------------------------------
