@@ -3,6 +3,22 @@ return {
   {
     "mason-org/mason.nvim",
     opts = { ui = { border = "rounded" } },
+    config = function(_, opts)
+      require("mason").setup(opts)
+
+      -- mason-lspconfig only installs servers, so install formatters here
+      local registry = require("mason-registry")
+      local missing = vim.tbl_filter(function(name)
+        return not registry.is_installed(name)
+      end, { "prettier", "stylua" })
+      if #missing > 0 then
+        registry.refresh(function()
+          for _, name in ipairs(missing) do
+            registry.get_package(name):install()
+          end
+        end)
+      end
+    end,
   },
 
   -- mason-lspconfig still bridges installation, but we skip its handler setup
@@ -20,9 +36,10 @@ return {
         "clangd",
         "marksman",
       },
-      -- pyright stays off even if the Mason package is still on disk
+      -- pyright stays off even if the Mason package is still on disk.
+      -- stylua runs through conform, so it isn't needed as a server too.
       automatic_enable = {
-        exclude = { "pyright" },
+        exclude = { "pyright", "stylua" },
       },
     },
   },

@@ -7,9 +7,19 @@ autocmd("TextYankPost", {
     end,
 })
 
--- JS/TS/Lua/HTML use 2-space indent
+-- JS/TS/JSX/TSX/Lua/HTML use 2-space indent
 autocmd("FileType", {
-    pattern = { "javascript", "typescript", "lua", "html", "css", "json", "yaml" },
+    pattern = {
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact",
+        "lua",
+        "html",
+        "css",
+        "json",
+        "yaml",
+    },
     callback = function()
         vim.opt_local.tabstop = 2
         vim.opt_local.shiftwidth = 2

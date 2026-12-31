@@ -69,17 +69,19 @@ return {
           return
         end
         return {
-          timeout_ms = 500,
+          timeout_ms = 1000,
           lsp_format = "fallback", -- fall back to LSP formatter if no conform formatter
         }
       end,
       formatters_by_ft = {
         javascript = { "prettier" },
+        javascriptreact = { "prettier" },
         typescript = { "prettier" },
+        typescriptreact = { "prettier" },
         html = { "prettier" },
         css = { "prettier" },
         json = { "prettier" },
-        python = { "ruff" },
+        python = { "ruff_organize_imports", "ruff_format" },
         c = { "clang_format" },
         cpp = { "clang_format" },
         go = { "gofmt" },
