@@ -16,9 +16,12 @@ autocmd("FileType", {
     end,
 })
 
--- Remove trailing whitespace on save
+-- Remove trailing whitespace on save, unless autoformat is off for this buffer
 autocmd("BufWritePre", {
     callback = function()
+        if vim.g.disable_autoformat or vim.b.disable_autoformat then
+            return
+        end
         vim.cmd([[%s/\s\+$//e]])
     end,
 })

@@ -52,11 +52,27 @@ return {
   {
     "stevearc/conform.nvim",
     event = "BufWritePre",
-    opts = {
-      format_on_save = {
-        timeout_ms = 500,
-        lsp_format = "fallback", -- fall back to LSP formatter if no conform formatter
+    keys = {
+      {
+        "<leader>ld",
+        function()
+          vim.b.disable_autoformat = not vim.b.disable_autoformat
+          local state = vim.b.disable_autoformat and "off" or "on"
+          vim.notify("Autoformat " .. state .. " for this buffer")
+        end,
+        desc = "Toggle autoformat for current buffer",
       },
+    },
+    opts = {
+      format_on_save = function(bufnr)
+        if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+          return
+        end
+        return {
+          timeout_ms = 500,
+          lsp_format = "fallback", -- fall back to LSP formatter if no conform formatter
+        }
+      end,
       formatters_by_ft = {
         javascript = { "prettier" },
         typescript = { "prettier" },
