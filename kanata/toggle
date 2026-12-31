@@ -1,0 +1,30 @@
+#!/bin/bash
+# Start or stop Kanata. On remaps the laptop keyboard; off leaves every
+# keyboard, including the Dactyl, as the hardware sent it.
+
+unit=kanata.service
+
+notify() {
+  timeout 1 notify-send -a kanata "Kanata" "$1" >/dev/null 2>&1 || true
+}
+
+if ! systemctl --user cat "$unit" >/dev/null 2>&1; then
+  notify "Service is not installed"
+  exit 1
+fi
+
+if systemctl --user is-active --quiet "$unit"; then
+  if systemctl --user stop "$unit"; then
+    notify "Off"
+  else
+    notify "Could not stop Kanata"
+    exit 1
+  fi
+else
+  if systemctl --user start "$unit" && systemctl --user is-active --quiet "$unit"; then
+    notify "On"
+  else
+    notify "Could not start Kanata"
+    exit 1
+  fi
+fi

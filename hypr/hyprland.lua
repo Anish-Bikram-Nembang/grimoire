@@ -87,6 +87,7 @@ hl.env("EDITOR", "nvim")
 hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("/home/nembang/grimoire/kanata/toggle-layout"))
 hl.bind("SUPER + SHIFT + G", hl.dsp.exec_cmd("/home/nembang/grimoire/kanata/toggle-layout"))
+hl.bind("SUPER + SHIFT + K", hl.dsp.exec_cmd("/home/nembang/grimoire/kanata/toggle"))
 
 -- Screenshots
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grimblast copysave area"))
