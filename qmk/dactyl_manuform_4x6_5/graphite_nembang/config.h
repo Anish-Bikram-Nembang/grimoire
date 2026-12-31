@@ -24,5 +24,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define EE_HANDS
 #define SPLIT_USB_DETECT
 
-// A quick SYM or NAV hold with another key still counts as a hold.
-#define PERMISSIVE_HOLD
+// SYM and NAV do nothing visible on their own, so pressing any other key while
+// one is down makes it a hold. A fast roll can no longer leave NAV stuck on.
+#define HOLD_ON_OTHER_KEY_PRESS
+// Tap then immediately hold is a hold, not a second tap.
+#define QUICK_TAP_TERM 0
+
+// A tapped Shift or SYM that is never used lets go after 2 seconds.
+#define ONESHOT_TIMEOUT 2000
+
+// Double-tap Shift for Caps Word: capitals until a space or other punctuation.
+#define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD

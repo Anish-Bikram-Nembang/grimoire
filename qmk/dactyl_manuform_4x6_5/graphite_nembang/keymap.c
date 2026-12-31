@@ -40,6 +40,25 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 
 static bool nav_word = false;
 
+// Keys you press several times in a row with a modifier held.
+static bool nav_repeats(uint16_t keycode) {
+  switch (keycode) {
+  case KC_LEFT:
+  case KC_DOWN:
+  case KC_UP:
+  case KC_RGHT:
+  case KC_HOME:
+  case KC_END:
+  case KC_PGUP:
+  case KC_PGDN:
+  case KC_BSPC:
+  case KC_DEL:
+    return true;
+  default:
+    return false;
+  }
+}
+
 static void nav_word_off(void) {
   nav_word = false;
   layer_off(_NAV);
@@ -91,11 +110,31 @@ void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
   }
 
   // Super+number, Alt+number, and other shortcuts end the run after the key
-  // has been sent from NAV.
+  // has been sent from NAV. Movement and deletion do not, so Ctrl+Left can be
+  // repeated.
   if (nav_word && record->event.pressed && !IS_MODIFIER_KEYCODE(keycode) &&
+      !nav_repeats(keycode) &&
       ((get_mods() | get_oneshot_mods()) &
        (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI))) {
     nav_word_off();
+  }
+}
+
+// The default set, plus KC_NO so that tapping SYM or NAV keeps Caps Word on.
+bool caps_word_press_user(uint16_t keycode) {
+  switch (keycode) {
+  case KC_A ... KC_Z:
+  case KC_MINS: // becomes _
+    add_weak_mods(MOD_BIT(KC_LSFT));
+    return true;
+  case KC_1 ... KC_0:
+  case KC_BSPC:
+  case KC_DEL:
+  case KC_UNDS:
+  case KC_NO:
+    return true;
+  default:
+    return false;
   }
 }
 
