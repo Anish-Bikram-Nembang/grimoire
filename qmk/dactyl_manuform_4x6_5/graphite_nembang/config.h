@@ -23,3 +23,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #define EE_HANDS
 #define SPLIT_USB_DETECT
+
+// A quick SYM or NAV hold with another key still counts as a hold.
+#define PERMISSIVE_HOLD

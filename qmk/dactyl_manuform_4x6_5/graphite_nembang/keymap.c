@@ -13,7 +13,9 @@ enum layer_names {
 
 // Tap SYM for one symbol. Hold SYM for a run of symbols.
 #define SYM LT(_SYM, KC_NO)
-#define NAV MO(_NAV)
+// Tap NAV to keep it on until Space, Enter, Esc, Tab, or a shortcut. Hold
+// NAV for momentary use.
+#define NAV LT(_NAV, KC_NO)
 #define QWERTY TG(_QWERTY)
 #define SHIFT OS_LSFT
 
@@ -36,6 +38,47 @@ layer_state_t layer_state_set_user(layer_state_t state) {
   return update_tri_layer_state(state, _SYM, _NAV, _ADJUST);
 }
 
+static bool nav_word = false;
+
+static void nav_word_off(void) {
+  nav_word = false;
+  layer_off(_NAV);
+}
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  if (keycode == NAV) {
+    if (record->tap.count) {
+      if (record->event.pressed) {
+        if (nav_word) {
+          nav_word_off();
+        } else {
+          nav_word = true;
+          layer_on(_NAV);
+        }
+      }
+      return false;
+    }
+    // Releasing a held NAV turns the layer off, so the tapped state is gone.
+    if (!record->event.pressed) {
+      nav_word = false;
+    }
+    return true;
+  }
+
+  if (nav_word && record->event.pressed) {
+    switch (keycode) {
+    case SYM:
+    case KC_SPC:
+    case KC_ENT:
+    case KC_ESC:
+    case KC_TAB:
+      nav_word_off();
+      break;
+    }
+  }
+  return true;
+}
+
 // Arm SYM after the tap is handled. Doing this in process_record_user and
 // returning false clears the one-shot as soon as SYM is released.
 void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -45,6 +88,14 @@ void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
     } else {
       clear_oneshot_layer_state(ONESHOT_PRESSED);
     }
+  }
+
+  // Super+number, Alt+number, and other shortcuts end the run after the key
+  // has been sent from NAV.
+  if (nav_word && record->event.pressed && !IS_MODIFIER_KEYCODE(keycode) &&
+      ((get_mods() | get_oneshot_mods()) &
+       (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_GUI))) {
+    nav_word_off();
   }
 }
 
@@ -66,7 +117,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * |------+------+------+------+-------------' |  [   |  ]   | |  (   |  ) |
      *               `-------------' `-------------'
      * Physical thumbs, named by the caps currently on the board:
-     *   left  ↘ Spc    ↖ SYM          right  1! NAV    Alt Ctrl
+     *   left  ↘ Spc    ↖ SYM          right  1! Ctrl   Alt NAV
      *         Win Super  Fn Bspc             ↓ Ent     Ctrl Shift
      *              bottom Alt                       Alt Tab
      * LAYOUT order below is the matrix order, not the physical order.
@@ -78,8 +129,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                KC_J, KC_MINS, KC_ESC, KC_N, KC_R, KC_T, KC_S, KC_G, KC_Y, KC_H,
                KC_A, KC_E, KC_I, KC_SCLN, QWERTY, KC_Q, KC_X, KC_M, KC_C, KC_V,
                KC_K, KC_P, KC_COMM, KC_DOT, KC_SLSH, KC_BSLS, KC_LBRC, KC_RBRC,
-               KC_LPRN, KC_RPRN, KC_SPC, KC_BSPC, KC_LALT, KC_TAB, KC_ENT, KC_LCTL,
-               SYM, KC_LGUI, SHIFT, NAV),
+               KC_LPRN, KC_RPRN, KC_SPC, KC_BSPC, KC_LALT, KC_TAB, KC_ENT, NAV,
+               SYM, KC_LGUI, SHIFT, KC_LCTL),
 
     /* QWERTY: same thumbs and curl keys. Toggle again to return to Graphite.
      * ,-----------------------------------------.

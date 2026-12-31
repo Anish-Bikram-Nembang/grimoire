@@ -33,7 +33,7 @@ LAYER_META = {
     "_BASE": ("BASE", "Graphite", "#7aa2f7"),
     "_QWERTY": ("QWERTY", "toggle QW", "#9ece6a"),
     "_SYM": ("SYM", "tap or hold left ↖ thumb", "#bb9af7"),
-    "_NAV": ("NAV", "hold right 1! thumb", "#7dcfff"),
+    "_NAV": ("NAV", "tap or hold right high thumb", "#7dcfff"),
     "_ADJUST": ("ADJUST", "hold SYM and NAV", "#e0af68"),
 }
 
@@ -186,11 +186,11 @@ def key_positions() -> list[tuple[float, float]]:
     pos.append((3.95, 6.25))  # 42 left bottom: Alt
     pos.append((right_x + 0.72, 7.30))  # 43 right low Alt: Tab
     pos.append((right_x + 0.15, 6.25))  # 44 right ↓: Ent
-    pos.append((right_x + 1.30, 4.05))  # 45 right high Alt: Ctrl
+    pos.append((right_x + 1.30, 4.05))  # 45 right high Alt: NAV
     pos.append((4.55, 4.05))  # 46 left ↖: SYM
     pos.append((3.35, 5.15))  # 47 left Win: Super
     pos.append((right_x + 1.30, 5.15))  # 48 right Ctrl: Shift
-    pos.append((right_x + 0.15, 5.15))  # 49 right 1!: NAV
+    pos.append((right_x + 0.15, 5.15))  # 49 right 1!: Ctrl
     return pos
 
 
@@ -384,7 +384,7 @@ def legend_panel(parts: list[str], x: float, y: float, w: float, h: float) -> No
     lines = [
         ("SYM", "Tap the left ↖ thumb for one symbol, or hold it for a run."),
         ("Shift", "Tap the right Ctrl-cap thumb for one shifted key, or hold it."),
-        ("NAV", "Hold the right 1! thumb. Left hand moves, right hand types numbers."),
+        ("NAV", "Tap the right high thumb; Space, Enter, Esc, Tab, or a shortcut ends it. Or hold."),
         ("ADJUST", "Hold SYM and NAV together. F-keys, media, brightness, boot."),
         ("QWERTY", "Tap QW on the left bottom outer key. Tap again for Graphite."),
         ("Boot", "Plug USB into that half, open ADJUST, press that half’s outer top key."),
