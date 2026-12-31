@@ -84,6 +84,7 @@ _kitty_region_protocol() {
   else
     _kitty_kbd_pop
   fi
+  return 0
 }
 
 autoload -Uz add-zle-hook-widget
