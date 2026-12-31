@@ -29,3 +29,21 @@ autocmd("VimResized", {
         vim.cmd("tabdo wincmd =")
     end,
 })
+
+-- Let Godot reuse this Neovim through ~/.local/bin/godot-nvim.
+autocmd("VimEnter", {
+    callback = function()
+        local in_godot_project = vim.fn.filereadable("project.godot") == 1
+            or vim.fs.root(0, { "project.godot" }) ~= nil
+        if not in_godot_project then
+            return
+        end
+
+        local sock = (vim.env.XDG_RUNTIME_DIR or "/tmp") .. "/godot-nvim.sock"
+        if vim.v.servername == sock then
+            return
+        end
+
+        pcall(vim.fn.serverstart, sock)
+    end,
+})
