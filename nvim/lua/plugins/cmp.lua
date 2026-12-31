@@ -41,6 +41,9 @@ return {
 			-- Show the selected item's documentation (signature, types, docs)
 			-- as soon as the completion menu is open.
 			completion = {
+				-- Nothing is selected until you pick it, so Enter stays a newline.
+				-- C-y still accepts the first item straight away.
+				list = { selection = { preselect = false } },
 				documentation = {
 					auto_show = true,
 					auto_show_delay_ms = 150,
