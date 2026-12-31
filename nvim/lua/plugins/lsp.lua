@@ -13,12 +13,16 @@ return {
       ensure_installed = {
         "ts_ls",
         "ruff",
-        "pyright",
+        "basedpyright",
         "rust_analyzer",
         "lua_ls",
         "emmet_ls",
         "clangd",
-        "marksman"
+        "marksman",
+      },
+      -- pyright stays off even if the Mason package is still on disk
+      automatic_enable = {
+        exclude = { "pyright" },
       },
     },
   },
@@ -87,14 +91,11 @@ return {
         capabilities = capabilities,
       })
 
-      vim.lsp.config("pyright", {
-        capabilities = capabilities,
-      })
-
       vim.lsp.config("gopls", {
         capabilities = capabilities,
       })
       vim.lsp.config("basedpyright", {
+        capabilities = capabilities,
         settings = {
           basedpyright = {
             analysis = { diagnosticMode = "openFilesOnly" },
@@ -130,13 +131,13 @@ return {
       vim.lsp.enable({
         "clangd",
         "gdscript",
-        "csharp_ls",
         "ts_ls",
-        "pyright",
-        "gopls",
+        "basedpyright",
+        "ruff",
         "rust_analyzer",
         "lua_ls",
         "emmet_ls",
+        "marksman",
       })
     end,
   },
