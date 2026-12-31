@@ -26,13 +26,20 @@ autocmd("FileType", {
     end,
 })
 
--- Remove trailing whitespace on save, unless autoformat is off for this buffer
+-- Remove trailing whitespace on save, unless autoformat is off for this buffer.
+-- Markdown is skipped because two trailing spaces are a line break there.
 autocmd("BufWritePre", {
     callback = function()
         if vim.g.disable_autoformat or vim.b.disable_autoformat then
             return
         end
-        vim.cmd([[%s/\s\+$//e]])
+        if vim.bo.buftype ~= "" or not vim.bo.modifiable or vim.bo.filetype == "markdown" then
+            return
+        end
+        -- Keep the cursor, scroll position and last search where they were
+        local view = vim.fn.winsaveview()
+        vim.cmd([[keepjumps keeppatterns %s/\s\+$//e]])
+        vim.fn.winrestview(view)
     end,
 })
 
