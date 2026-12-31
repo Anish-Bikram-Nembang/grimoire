@@ -64,7 +64,6 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hypridle")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
-  hl.exec_cmd(os.getenv("HOME") .. "/grimoire/hypr/camera-rotate ensure")
 end)
 
 
@@ -384,7 +383,8 @@ local function set_monitor_transform(transform)
     transform = transform,
   })
 
-  -- Keep the laptop camera feed aligned with the internal panel.
+  -- Keep the laptop camera feed aligned with the internal panel, if
+  -- `camera-rotate start` is running.
   if mon.name == "eDP-1" then
     hl.exec_cmd(os.getenv("HOME") .. "/grimoire/hypr/camera-rotate set " .. transform)
   end

@@ -244,6 +244,25 @@ def v4l2(*args: str) -> None:
     )
 
 
+def prefer_camera(device: Path) -> bool:
+    """Make this camera PipeWire's default. False if PipeWire does not list it."""
+    try:
+        dump = json.loads(subprocess.check_output(["pw-dump"], text=True, timeout=3))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False
+    for item in dump:
+        props = (item.get("info") or {}).get("props") or {}
+        if props.get("media.class") == "Video/Source" and props.get("api.v4l2.path") == str(device):
+            result = subprocess.run(
+                ["wpctl", "set-default", str(item["id"])],
+                check=False,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            return result.returncode == 0
+    return False
+
+
 def configure_loopback(loopback: Path) -> None:
     device = str(loopback)
     # Unlock first: a freshly loaded module would otherwise keep its 640x480 BGR4 default.
@@ -303,6 +322,8 @@ class LoopbackWriter:
         except OSError:
             pass
         self.fd = None
+        # Stop advertising the virtual camera, or apps would pick a dead one.
+        v4l2("-d", str(self.loopback), "--set-ctrl=keep_format=0")
 
 
 class LiveSource:
@@ -410,19 +431,57 @@ def daemon_running() -> int | None:
         os.kill(pid, 0)
     except OSError:
         return None
-    return pid
+    # A stale pid file can point at an unrelated process.
+    try:
+        args = Path(f"/proc/{pid}/cmdline").read_bytes()
+    except OSError:
+        return None
+    return pid if b"camera-rotate" in args else None
 
 
 def cmd_set(transform: int) -> int:
+    """Record the transform and nudge the daemon, but never start it."""
     write_transform(transform)
     pid = daemon_running()
-    if pid is None:
-        return cmd_ensure()
-    try:
-        os.kill(pid, signal.SIGUSR1)
-    except OSError:
-        return cmd_ensure()
+    if pid is not None:
+        try:
+            os.kill(pid, signal.SIGUSR1)
+        except OSError:
+            pass
     return 0
+
+
+def cmd_start() -> int:
+    if cmd_ensure() != 0:
+        print(f"camera-rotate did not start; see {LOG_FILE}", file=sys.stderr)
+        return 1
+    print("camera-rotate is running")
+    # The virtual camera appears once the daemon has written to it.
+    for _ in range(20):
+        loopback = find_loopback()
+        if loopback is not None and prefer_camera(loopback):
+            return 0
+        time.sleep(0.1)
+    print("PipeWire does not list the rotated camera; apps that use it need: systemctl --user restart wireplumber")
+    return 0
+
+
+def cmd_stop() -> int:
+    pid = daemon_running()
+    if pid is None:
+        print("camera-rotate is not running")
+        return 0
+    os.kill(pid, signal.SIGTERM)
+    for _ in range(50):
+        if daemon_running() is None:
+            camera = find_physical_camera(find_loopback())
+            if camera is not None:
+                prefer_camera(camera)
+            print("camera-rotate stopped")
+            return 0
+        time.sleep(0.1)
+    print(f"camera-rotate (pid {pid}) did not stop", file=sys.stderr)
+    return 1
 
 
 def cmd_ensure() -> int:
@@ -546,13 +605,19 @@ def cmd_daemon() -> int:
 
 def main(argv: list[str]) -> int:
     if len(argv) < 2 or argv[1] in {"-h", "--help", "help"}:
-        print("usage: camera-rotate daemon|ensure|set <0-7>|get")
+        print("usage: camera-rotate start|stop|status|get|set <0-7>|daemon")
         return 2
     command = argv[1]
     if command == "daemon":
         return cmd_daemon()
-    if command == "ensure":
-        return cmd_ensure()
+    if command in {"start", "ensure"}:
+        return cmd_start()
+    if command == "stop":
+        return cmd_stop()
+    if command == "status":
+        running = daemon_running() is not None
+        print("running" if running else "stopped")
+        return 0 if running else 1
     if command == "get":
         print(current_transform())
         return 0
