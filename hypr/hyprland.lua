@@ -56,7 +56,7 @@ local menu        = "rofi -show drun"
 -- end)
 -- Startup (the old exec-once)
 hl.on("hyprland.start", function()
-  hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
+  -- hyprpolkitagent is started by its own systemd user service
   hl.exec_cmd("awww-daemon")
   hl.exec_cmd("dunst")
   hl.exec_cmd("keepassxc")
