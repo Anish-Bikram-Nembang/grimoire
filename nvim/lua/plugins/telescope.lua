@@ -27,6 +27,8 @@ return {
 				},
 				pickers = {
 					find_files = { hidden = true },
+					-- Search dotfiles too, but not git internals
+					live_grep = { additional_args = { "--hidden", "--glob", "!**/.git/*" } },
 				},
 			})
 
