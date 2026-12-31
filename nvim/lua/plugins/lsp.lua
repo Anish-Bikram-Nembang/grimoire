@@ -100,17 +100,10 @@ return {
         capabilities = capabilities,
       })
 
-      vim.lsp.config("csharp_ls", {
-        capabilities = capabilities,
-      })
-
       vim.lsp.config("ts_ls", {
         capabilities = capabilities,
       })
 
-      vim.lsp.config("gopls", {
-        capabilities = capabilities,
-      })
       vim.lsp.config("basedpyright", {
         capabilities = capabilities,
         settings = {
