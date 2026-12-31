@@ -79,7 +79,7 @@ return {
             if not found then
               vim.lsp.buf.hover()
             end
-          end, { desc = "Toggle hover docs" })
+          end, e("force", buf, { desc = "Toggle hover docs" }))
           map("n", "<leader>rn", vim.lsp.buf.rename, e("force", buf, { desc = "Rename symbol" }))
           map("n", "<leader>ca", vim.lsp.buf.code_action, e("force", buf, { desc = "Code action" }))
           map("n", "<leader>e", vim.diagnostic.open_float, e("force", buf, { desc = "Show diagnostic" }))
@@ -159,13 +159,13 @@ return {
     end,
   },
 
-  -- Trouble unchanged
+  -- Not under <leader>x: that is save-and-quit, and a slow second key would fire it
   {
     "folke/trouble.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     keys = {
-      { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>",              desc = "Trouble: project diagnostics" },
-      { "<leader>xb", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Trouble: buffer diagnostics" },
+      { "<leader>tt", "<cmd>Trouble diagnostics toggle<cr>",              desc = "Trouble: project diagnostics" },
+      { "<leader>tb", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Trouble: buffer diagnostics" },
     },
     opts = {},
   },

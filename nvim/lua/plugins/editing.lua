@@ -29,7 +29,7 @@ return {
         delete = "gsd", -- delete surrounding
         replace = "gsr", -- replace surrounding
         find = "gsf",
-        find_prev = "gsF",
+        find_left = "gsF",
         highlight = "gsh",
       },
     },
@@ -39,9 +39,19 @@ return {
   {
     "stevearc/oil.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
+    cmd = "Oil",
     opts = {
       default_file_explorer = true,
       view_options = { show_hidden = true },
+      keymaps = {
+        -- Leave C-h/C-l for window movement
+        ["<C-h>"] = false,
+        ["<C-l>"] = false,
+        -- C-s also splits vertically, but tmux needs it pressed twice
+        ["<leader>v"] = { "actions.select", opts = { vertical = true }, desc = "Open in vertical split" },
+        ["<leader>s"] = { "actions.select", opts = { horizontal = true }, desc = "Open in horizontal split" },
+        ["<leader>r"] = { "actions.refresh", desc = "Refresh listing" },
+      },
     },
     keys = {
       { "-", "<cmd>Oil<cr>", desc = "Open Oil (file explorer)" },

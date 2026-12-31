@@ -3,7 +3,7 @@ return {
     "joryeugene/dadbod-grip.nvim",
     opts = {},
     keys = {
-      { "<leader>db", "<cmd>GripConnect<cr>", desc = "Database connections" },
+      { "<leader>D", "<cmd>GripConnect<cr>", desc = "Database connections" },
     },
   },
   {
