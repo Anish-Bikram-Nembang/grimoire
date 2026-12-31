@@ -25,7 +25,12 @@ return {
 			-- C-k: Toggle signature help (if signature.enabled = true)
 			--
 			-- See :h blink-cmp-config-keymap for defining your own keymap
-			keymap = { preset = 'default' },
+			keymap = {
+				preset = 'default',
+				-- Accept the selected item. Falls through to a normal newline
+				-- when the menu is closed or nothing is selected.
+				['<CR>'] = { 'accept', 'fallback' },
+			},
 
 			appearance = {
 				-- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
@@ -33,8 +38,14 @@ return {
 				nerd_font_variant = 'mono'
 			},
 
-			-- (Default) Only show the documentation popup when manually triggered
-			completion = { documentation = { auto_show = false } },
+			-- Show the selected item's documentation (signature, types, docs)
+			-- as soon as the completion menu is open.
+			completion = {
+				documentation = {
+					auto_show = true,
+					auto_show_delay_ms = 150,
+				},
+			},
 
 			-- Default list of enabled providers defined so that you can extend it
 			-- elsewhere in your config, without redefining it, due to `opts_extend`
