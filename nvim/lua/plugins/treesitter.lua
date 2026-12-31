@@ -35,6 +35,38 @@ return {
       }
       ts.install(parsers)
 
+      -- Text objects: daf, vic, cia ... and ]m / [m to move between functions
+      require("nvim-treesitter-textobjects").setup({
+        select = { lookahead = true },
+        move = { set_jumps = true },
+      })
+
+      local objects = {
+        af = { "@function.outer", "Around function" },
+        ["if"] = { "@function.inner", "Inside function" },
+        ac = { "@class.outer", "Around class" },
+        ic = { "@class.inner", "Inside class" },
+        aa = { "@parameter.outer", "Around argument" },
+        ia = { "@parameter.inner", "Inside argument" },
+      }
+      for lhs, object in pairs(objects) do
+        vim.keymap.set({ "x", "o" }, lhs, function()
+          require("nvim-treesitter-textobjects.select").select_textobject(object[1], "textobjects")
+        end, { desc = object[2] })
+      end
+
+      local moves = {
+        ["]m"] = { "goto_next_start", "Next function start" },
+        ["[m"] = { "goto_previous_start", "Previous function start" },
+        ["]M"] = { "goto_next_end", "Next function end" },
+        ["[M"] = { "goto_previous_end", "Previous function end" },
+      }
+      for lhs, move in pairs(moves) do
+        vim.keymap.set({ "n", "x", "o" }, lhs, function()
+          require("nvim-treesitter-textobjects.move")[move[1]]("@function.outer", "textobjects")
+        end, { desc = move[2] })
+      end
+
       local available
 
       vim.api.nvim_create_autocmd("FileType", {
